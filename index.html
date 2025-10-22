@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProjectHub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">ProjectHub</div>
+    <div class="search"><input id="searchBox" placeholder="Buscar proyectos, tareas.." /></div>
+    <div class="actions">
+      <button class="icon-btn" title="Notificaciones">🔔</button>
+      <button class="icon-btn" title="Usuario">👤</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav-group">
+        <a class="nav-item active" data-view="dashboard">🏠 Dashboard</a>
+        <a class="nav-item" data-view="proyectos">📁 Proyectos</a>
+        <a class="nav-item" data-view="tareas">✅ Tareas</a>
+        <a class="nav-item" data-view="equipo">👥 Equipo</a>
+        <a class="nav-item" data-view="config">⚙️ Configuración</a>
+      </nav>
+    </aside>
+
+    <!-- Content area -->
+    <section class="content">
+
+      <!-- DASHBOARD -->
+      <div id="view-dashboard">
+        <div class="title-row"><h1>Bienvenido de vuelta</h1></div>
+        <div class="grid cols-3">
+          <div class="panel"><h3>Proyectos Activos</h3><div class="kpi" id="kpi-proyectos">2<small>+2 este mes</small></div></div>
+          <div class="panel"><h3>Tareas Completadas</h3><div class="kpi" id="kpi-completadas">2<small>29% del total</small></div></div>
+          <div class="panel"><h3>Miembros del Equipo</h3><div class="kpi">8<small>4 departamentos</small></div></div>
+        </div>
+
+        <h2 style="margin:18px 0 10px">Proyectos Activos</h2>
+        <div class="grid cols-2" id="dash-projects"></div>
+      </div>
+
+      <!-- PROYECTOS -->
+      <div id="view-proyectos" class="hidden">
+        <div class="title-row">
+          <h1>Todos los Proyectos</h1>
+          <div class="right-actions">
+            <button class="btn" id="btnFiltrar">🔎 Filtrar</button>
+            <button class="btn" id="btnNuevoProyecto">＋ Nuevo Proyecto</button>
+          </div>
+        </div>
+        <div class="grid cols-3" id="grid-proyectos"></div>
+      </div>
+
+      <!-- TAREAS -->
+      <div id="view-tareas" class="hidden">
+        <div class="title-row">
+          <h1>Todas las Tareas</h1>
+          <button class="btn" id="btnNuevaTarea">＋ Nueva Tarea</button>
+        </div>
+
+        <h3>Pendientes</h3>
+        <div class="list" id="list-pendientes"></div>
+        <h3 style="margin-top:16px">En Progreso</h3>
+        <div class="list" id="list-progreso"></div>
+        <h3 style="margin-top:16px">Completadas</h3>
+        <div class="list" id="list-completadas"></div>
+      </div>
+
+      <!-- EQUIPO -->
+      <div id="view-equipo" class="hidden">
+        <div class="title-row">
+          <h1>Equipo</h1>
+          <button class="btn" id="btnAgregarMiembro">＋ Agregar Miembro</button>
+        </div>
+        <div class="muted" id="equipo-meta">8 miembros en 6 departamentos</div>
+        <div class="team" id="grid-equipo"></div>
+      </div>
+
+      <!-- CONFIGURACION -->
+      <div id="view-config" class="hidden settings">
+        <div class="title-row"><h1>Configuración</h1></div>
+        <div class="group">
+          <h3>Perfil</h3>
+          <p class="muted">Administra la información personal</p>
+          <div class="row">
+            <input id="perfil-nombre" type="text" placeholder="Tu nombre" />
+            <input id="perfil-email" type="email" placeholder="tu@email.com" />
+          </div>
+          <div style="margin-top:12px"><button class="btn" id="btnGuardarPerfil">Guardar Cambios</button></div>
+        </div>
+
+        <div class="group">
+          <h3>Notificaciones</h3>
+          <p class="muted">Configura cómo quieres recibir notificaciones</p>
+          <label class="toggle-row">
+            <input id="n-email" type="checkbox"/> Notificaciones por email
+          </label>
+          <label class="toggle-row">
+            <input id="n-tareas" type="checkbox" checked/> Notificaciones de tareas
+          </label>
+          <label class="toggle-row">
+            <input id="n-resumen" type="checkbox" checked/> Resumen semanal
+          </label>
+        </div>
+
+        <div class="group">
+          <h3>Apariencia</h3>
+          <p class="muted">Cambia el contraste del panel</p>
+          <button class="btn" id="btnTema">Alternar tema</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Modal simple -->
+  <dialog id="modal" class="modal">
+    <form method="dialog" class="modal-form">
+      <h3 id="modal-title">Modal</h3>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn" value="cancel">Cancelar</button>
+        <button class="btn" value="ok">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
